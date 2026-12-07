@@ -4,7 +4,7 @@
 
 # azure-firewall-module
 
-**Azure Firewall Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Firewall Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-firewall-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-firewall-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -26,7 +26,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "firewall" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-firewall-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-firewall-module.git?ref=v2.0.0"
 
   # required inputs
   environment         = "..."
@@ -39,7 +39,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "azure_firewall" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-firewall-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-firewall-module.git?ref=v2.0.0"
 
   resource_group_name = "my-resource-group"
   location           = "East US 2"
@@ -148,15 +148,15 @@ This module is licensed under the MIT License. See [LICENSE](LICENSE) for detail
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -165,7 +165,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_firewall.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/firewall) | resource |
 | [azurerm_firewall_application_rule_collection.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/firewall_application_rule_collection) | resource |
 | [azurerm_firewall_nat_rule_collection.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/firewall_nat_rule_collection) | resource |
@@ -183,7 +183,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_application_rule_collections"></a> [application\_rule\_collections](#input\_application\_rule\_collections) | List of application rule collections | <pre>list(object({<br/>    name     = string<br/>    priority = number<br/>    action   = string<br/>    rules = list(object({<br/>      name             = string<br/>      description      = optional(string)<br/>      source_addresses = optional(list(string), [])<br/>      source_ip_groups = optional(list(string), [])<br/>      fqdn_tags        = optional(list(string), [])<br/>      target_fqdns     = optional(list(string), [])<br/>      protocols = optional(list(object({<br/>        type = string<br/>        port = number<br/>      })), [])<br/>    }))<br/>  }))</pre> | `[]` | no |
 | <a name="input_application_rules"></a> [application\_rules](#input\_application\_rules) | List of application rules (deprecated - use application\_rule\_collections) | <pre>list(object({<br/>    name             = string<br/>    description      = optional(string)<br/>    source_addresses = optional(list(string), [])<br/>    source_ip_groups = optional(list(string), [])<br/>    fqdn_tags        = optional(list(string), [])<br/>    target_fqdns     = optional(list(string), [])<br/>    protocols = optional(list(object({<br/>      type = string<br/>      port = number<br/>    })), [])<br/>  }))</pre> | `[]` | no |
 | <a name="input_create_custom_policies"></a> [create\_custom\_policies](#input\_create\_custom\_policies) | Create custom Azure Policy definitions | `bool` | `false` | no |
@@ -230,7 +230,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_firewall_id"></a> [firewall\_id](#output\_firewall\_id) | The ID of the Azure Firewall |
 | <a name="output_firewall_name"></a> [firewall\_name](#output\_firewall\_name) | The name of the Azure Firewall |
 | <a name="output_firewall_policy_id"></a> [firewall\_policy\_id](#output\_firewall\_policy\_id) | The ID of the Azure Firewall Policy |

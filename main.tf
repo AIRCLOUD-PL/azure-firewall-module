@@ -304,11 +304,10 @@ resource "azurerm_monitor_diagnostic_setting" "this" {
     }
   }
 
-  dynamic "metric" {
-    for_each = var.diagnostic_settings.metrics
+  dynamic "enabled_metric" {
+    for_each = [for metric in var.diagnostic_settings.metrics : metric if metric.enabled]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }
